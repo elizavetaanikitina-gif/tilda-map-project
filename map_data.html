@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Карта Дистрибьюторов</title>
+    <meta charset="utf-8">
+    <style>
+        /* CSS: СТИЛИ ДЛЯ СПИСКА */
+        .dm-title{margin:0 0 20px 0; font-size:28px; font-weight:700; font-family:'Arial', sans-serif; color:#333;}
+        .dm-companies{list-style:none; padding:0; margin:0;}
+        .company{margin-bottom:18px; border:1px solid #e0e0e0; border-radius:8px; overflow:hidden;}
+        .company-title{background:#f8f8f8; padding:15px; cursor:pointer; font-weight:600; color:#007bff; transition:background 0.2s, color 0.2s; border-bottom:1px solid #e0e0e0; text-decoration:none; display:block;}
+        .company-title:hover{background:#e9ecef; color:#0056b3;}
+        .addresses{display:none; list-style:none; padding:0; margin:0;}
+        .addresses li{background:#fff; padding:12px 15px; border-bottom:1px dashed #eee; cursor:pointer; transition:0.3s; font-size:14px; line-height:1.4;}
+        .addresses li:hover{background:#f0f7ff; color:#007bff;}
+        #dealer-map-wrapper{display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; width:100%;}
+        #dealer-map{flex:1 1 600px; min-width:300px;}
+        #dealer-list{flex:0 1 350px; min-width:300px;}
+        #map{width:100%; height:600px; border-radius:10px; overflow:hidden;}
+        /* Адаптивность */
+        @media (max-width:900px){#dealer-map-wrapper{flex-direction:column;}}
+    </style>
+</head>
+<body>
+
+    <div id="dealer-map-wrapper">
+        <div id="dealer-list">
+            <h2 class="dm-title">Дистрибьютеры</h2>
+            <ul id="companies" class="dm-companies">
+                
+                <li class="company" data-color="#1f77b4">
+                    <a href="#" class="company-title">Автохит ▾</a>
+                    <ul class="addresses">
+                        <li data-coords="53.373944,83.756384">Барнаул, пр. Калинина, 45</li>
+                        <li data-coords="53.387888,83.709582">Барнаул, пр. Космонавтов, 10/4</li>
+                        <li data-coords="53.339307,83.693565">Барнаул, ул. Малахова, 136</li>
+                        <li data-coords="53.339635,83.734501">Барнаул, Павловский тракт, 10</li>
+                        <li data-coords="53.347424,83.630638">Барнаул, Павловский тракт, 313к</li>
+                        <li data-coords="53.363252,83.714262">Барнаул, ул. Покровская, 15</li>
+                        <li data-coords="53.340678,83.615887">Барнаул, ул. Трактовая, 5</li>
+                        <li data-coords="52.530440,85.234912">Бийск, ул. Вячеслава Шишкова, 15</li>
+                        <li data-coords="53.702830,84.913621">Заринск, ул. Бийская, 1</li>
+                        <li data-coords="53.791497,81.319012">Камень-на-Оби, ул. Чехова, 97а</li>
+                        <li data-coords="53.399783,83.931734">Новоалтайск, ул. Октябрёнок, 4</li>
+                        <li data-coords="53.755418,87.136201">Новокузнецк, Октябрьский проспект, 58</li>
+                        <li data-coords="53.760881,87.107773">Новокузнецк, ул. Воробьёва, 1а</li>
+                        <li data-coords="53.773267,87.100321">Новокузнецк, ул. Димитрова, 21</li>
+                        <li data-coords="53.772476,87.174826">Новокузнецк, ул. Обнорского, 124а</li>
+                        <li data-coords="53.757680,87.136909">Новокузнецк, проспект Строителей, 18</li>
+                        <li data-coords="55.002696,82.944031">Новосибирск, ул. Петухова, 71а</li>
+                        <li data-coords="51.511030,81.216368">Рубцовск, ул. Комсомольская, 291</li>
+                        <li data-coords="53.818703,83.568789">пгт Тальменка, ул. Кирова, 96</li>
+                        <li data-coords="53.306650,83.641490">Южный поселок, ул. Мусоргского, 1а</li>
+                    </ul>
+                </li>
+
+                <li class="company" data-color="#ff7f0e">
+                    <a href="#" class="company-title">Автостайл ▾</a>
+                    <ul class="addresses">
+                        <li data-coords="47.138049,39.746093">Батайск, пл. Железнодорожников 8, оф.15</li>
+                    </ul>
+                </li>
+
+                <li class="company" data-color="#2ca02c">
+                    <a href="#" class="company-title">Мегалайт ▾</a>
+                    <ul class="addresses">
+                        <li data-coords="55.778423,37.702518">Москва, Большая Почтовая, 18Б</li>
+                    </ul>
+                </li>
+
+                <li class="company" data-color="#d62728">
+                    <a href="#" class="company-title">АВТОКОНТАКТ ▾</a>
+                    <ul class="addresses">
+                        <li data-coords="54.538145,36.259432">Калуга, ул. Московская, 300</li>
+                    </ul>
+                </li>
+
+                <li class="company" data-color="#9467bd">
+                    <a href="#" class="company-title">ТД Авангард ▾</a>
+                    <ul class="addresses">
+                        <li data-coords="56.316580,43.972874">Нижний Новгород, ул. Красноуральская, 13 к.2</li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+
+        <div id="dealer-map">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=5d31c87b-b17c-475e-8a28-4f5c980c1907&lang=ru_RU"></script>
+    <script>
+    window.onload = function() {
+        
+        // Задержка 1.5 секунды не нужна, но оставим для надежности
+        setTimeout(function() {
+            
+            if (!window.ymaps) return;
+            
+            ymaps.ready(function() {
+                
+                const map = new ymaps.Map('map', {
+                    center: [55.75, 37.57],
+                    zoom: 4,
+                    controls: ['zoomControl', 'fullscreenControl']
+                });
+
+                let allPlacemarks = [];
+
+                // 1. Создание меток и ПРЯМАЯ привязка клика к LI
+                document.querySelectorAll('.company').forEach(company => {
+                    const color = company.dataset.color;
+                    const addresses = company.querySelectorAll('.addresses li');
+
+                    addresses.forEach(li => {
+                        const coords = li.dataset.coords.split(',').map(Number);
+                        const placemark = new ymaps.Placemark(coords, { balloonContent: li.innerText }, { preset: 'islands#circleDotIcon', iconColor: color });
+                        
+                        map.geoObjects.add(placemark);
+                        allPlacemarks.push(placemark);
+
+                        // ПРЯМОЙ СЛУШАТЕЛЬ КЛИКА НА АДРЕСЕ
+                        li.addEventListener("click", function () {
+                            map.setCenter(coords, 15, { duration: 300 });
+                            placemark.balloon.open();
+                        });
+                    });
+                });
+
+                if (allPlacemarks.length) {
+                    const collection = new ymaps.GeoObjectCollection();
+                    allPlacemarks.forEach(pm => collection.add(pm));
+                    map.setBounds(collection.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
+                }
+
+                // 2. ПРЯМАЯ привязка клика к заголовку
+                document.querySelectorAll('.company-title').forEach(title => {
+                    
+                    // ПРЯМОЙ СЛУШАТЕЛЬ КЛИКА НА ЗАГОЛОВКЕ
+                    title.addEventListener("click", function (event) {
+                        event.preventDefault(); 
+                        const addresses = this.parentElement.querySelector('.addresses');
+                        const isOpen = addresses.style.display === "block";
+
+                        document.querySelectorAll('.addresses').forEach(a => {
+                            if (a !== addresses) {
+                                a.style.display = "none";
+                            }
+                        });
+                        
+                        addresses.style.display = isOpen ? "none" : "block";
+                    });
+                });
+            });
+        }, 1500); 
+    }
+    </script>
+</body>
+</html>
